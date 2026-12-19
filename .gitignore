@@ -1,0 +1,61 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+.venv/
+ENV/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.swp
+
+# Local database and backups
+data/
+*.db-*
+*.db.*
+*.manual-backup
+
+# Development output
+data/dev_outbox.jsonl
+backend/server.log
+
+# Generated frontend build
+frontend/dist/
+
+# Historical patch scripts
+_patches/
+
+# macOS metadata
+.DS_Store

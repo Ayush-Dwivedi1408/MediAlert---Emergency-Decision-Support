@@ -1,0 +1,212 @@
+/* MediAlert motion + polish layer. Imported once from App.jsx. Pure CSS - no libraries.
+   Principles: fast (150-350ms), subtle (small distances), never blocks the user, never shifts layout.
+   Everything is switched off automatically for people who ask their device to reduce motion.
+   Colours come from var(--accent) / var(--accent-2), so a palette change updates this file automatically. */
+
+:root {
+  --motion-fast: 140ms;
+  --motion-med: 240ms;
+  --motion-slow: 340ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --accent-2: #7C3AED;
+  --glow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+  --glow-strong: 0 12px 28px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  --hover-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ── Keyframes ──────────────────────────────────────────────────────────────────────────── */
+@keyframes mi-slide-from-right { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes mi-slide-from-left  { from { opacity: 0; transform: translate3d(-28px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes mi-rise             { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes mi-fade             { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mi-pop              { from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes mi-drop             { from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes mi-shimmer          { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes mi-spin             { to { transform: rotate(360deg); } }
+@keyframes mi-pulse-ring       { 0% { box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25), 0 0 0 0 rgba(239, 68, 68, 0.55); } 70% { box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25), 0 0 0 14px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25), 0 0 0 0 rgba(239, 68, 68, 0); } }
+@keyframes mi-bell-ring        { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes mi-shake            { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes mi-progress         { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mi-glow-red         { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), inset 0 0 0 1px rgba(239, 68, 68, 0.25); } 50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16), 0 0 20px rgba(239, 68, 68, 0.30), inset 0 0 0 1px rgba(239, 68, 68, 0.65); } }
+@keyframes mi-glow-amber       { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), inset 0 0 0 1px rgba(245, 158, 11, 0.25); } 50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.14), 0 0 18px rgba(245, 158, 11, 0.26), inset 0 0 0 1px rgba(245, 158, 11, 0.6); } }
+@keyframes mi-dot              { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--dot), 0.6); } 50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(var(--dot), 0); } }
+
+/* ── Page transitions: Layout wraps every page in .page-enter ───────────────────────────── */
+.page-enter.from-right { animation: mi-slide-from-right var(--motion-slow) var(--ease-out) both; }
+.page-enter.from-left  { animation: mi-slide-from-left var(--motion-slow) var(--ease-out) both; }
+.page-enter.fade       { animation: mi-fade var(--motion-med) ease-out both; }
+
+/* the blocks inside a page rise in one after the other (short delays so the page never feels slow) */
+.page-enter > * { animation: mi-rise var(--motion-slow) var(--ease-out) backwards; }
+.page-enter > *:nth-child(1) { animation-delay: 20ms; }
+.page-enter > *:nth-child(2) { animation-delay: 60ms; }
+.page-enter > *:nth-child(3) { animation-delay: 100ms; }
+.page-enter > *:nth-child(4) { animation-delay: 140ms; }
+.page-enter > *:nth-child(5) { animation-delay: 180ms; }
+.page-enter > *:nth-child(6) { animation-delay: 220ms; }
+.page-enter > *:nth-child(n + 7) { animation-delay: 250ms; }
+
+/* utility: put class="stagger" on any list/grid and its children appear one after another */
+.stagger > * { animation: mi-rise var(--motion-slow) var(--ease-out) backwards; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 45ms; }
+.stagger > *:nth-child(3) { animation-delay: 90ms; }
+.stagger > *:nth-child(4) { animation-delay: 135ms; }
+.stagger > *:nth-child(5) { animation-delay: 180ms; }
+.stagger > *:nth-child(6) { animation-delay: 225ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 260ms; }
+
+/* ── Step-by-step forms (registration, login): the card slides in the direction you are moving ─ */
+.step-slide.from-right { animation: mi-slide-from-right var(--motion-med) var(--ease-out) both; }
+.step-slide.from-left  { animation: mi-slide-from-left var(--motion-med) var(--ease-out) both; }
+.step-slide.fade       { animation: mi-fade var(--motion-med) ease-out both; }
+
+/* ── Buttons, links and form fields feel alive ─────────────────────────────────────────── */
+button, a, input, select, textarea {
+  transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-med) var(--ease-out),
+              background-color var(--motion-med) ease, border-color var(--motion-med) ease,
+              color var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:not(:disabled):active { transform: translateY(0) scale(0.97); }
+
+/* hover lift only on devices that really hover (phones/tablets never get a "stuck" hover state) */
+@media (hover: hover) {
+  button:not(:disabled):hover { transform: translateY(-1px); }
+
+  /* top navigation: inactive pills get a soft tint on hover, the active one keeps its gradient */
+  .nav-pill:not([aria-current="page"]):hover {
+    background: var(--hover-tint) !important;
+    color: var(--text) !important;
+  }
+  .nav-pill:hover { transform: translateY(-1px); }
+
+  /* table rows highlight under the pointer (History, Admin lists) */
+  tbody tr { transition: background-color var(--motion-fast) ease; }
+  tbody tr:hover { background-color: var(--hover-tint); }
+}
+
+/* the main (accent-coloured) buttons get a gradient and a soft glow */
+button[style*="background: var(--accent)"]:not(:disabled),
+button[style*="background-color: var(--accent)"]:not(:disabled) {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  box-shadow: var(--glow);
+}
+button[style*="background: var(--accent)"]:not(:disabled):hover,
+button[style*="background-color: var(--accent)"]:not(:disabled):hover { box-shadow: var(--glow-strong); }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+  outline: none;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* cards get a faint accent-coloured edge and shadow under the pointer */
+div[style*="background: var(--surface)"][style*="border-radius"] { transition: box-shadow var(--motion-med) var(--ease-out), border-color var(--motion-med) ease; }
+@media (hover: hover) {
+  div[style*="background: var(--surface)"][style*="border-radius"]:hover {
+    box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--accent) 45%, rgba(0, 0, 0, 0.5));
+  }
+}
+
+/* cards that float up a little under the pointer (add class="mi-lift"); needs a hover-capable device */
+div.mi-lift[style] { transition: transform var(--motion-med) var(--ease-out), box-shadow var(--motion-med) var(--ease-out), border-color var(--motion-med) ease; }
+@media (hover: hover) {
+  div.mi-lift[style]:hover { transform: translateY(-3px); }
+}
+
+/* ── Modals: backdrop fades, the dialog pops in ────────────────────────────────────────── */
+div[style*="position: fixed"][style*="inset: 0"] { animation: mi-fade 180ms ease-out both; }
+div[style*="position: fixed"][style*="inset: 0"] > div { animation: mi-pop var(--motion-med) var(--ease-spring) both; }
+
+/* ── Patient ID badge: "copied" toast and the one-time "Save your Patient ID" banner ───── */
+.mi-toast { animation: mi-drop var(--motion-med) var(--ease-spring) both; transform-origin: top left; }
+.mi-tip   { animation: mi-drop var(--motion-slow) var(--ease-spring) both; transform-origin: top right; }
+
+/* ── Utility classes (add the class to any element) ────────────────────────────────────── */
+/* loading placeholder */
+.shimmer {
+  background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: mi-shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+/* small round loading spinner for buttons / inline loading */
+.mi-spinner {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  animation: mi-spin 0.7s linear infinite;
+  vertical-align: -3px;
+}
+/* emergency attention: slow red ring around the SOS button */
+.mi-pulse { animation: mi-pulse-ring 2.2s ease-out infinite; }
+/* new alert: bell gives one short ring */
+.mi-bell-ring { transform-origin: 50% 10%; animation: mi-bell-ring 0.9s ease-in-out 1; }
+/* wrong PIN / failed login: field gives one short shake */
+.mi-shake { animation: mi-shake 0.4s ease-in-out 1; }
+/* attention glow for things that need action: a soft breathing ring around a card or banner.
+   .mi-glow-danger = red (critical / emergency), .mi-glow-warn = amber (needs action soon).
+   Drawn on a ::after layer so it never clashes with the card's own entrance or hover animation. */
+.mi-glow-danger, .mi-glow-warn { position: relative; }
+.mi-glow-danger::after, .mi-glow-warn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; }
+.mi-glow-danger::after { animation: mi-glow-red 2.6s ease-in-out infinite; }
+.mi-glow-warn::after   { animation: mi-glow-amber 3s ease-in-out infinite; }
+/* small live dot before a label: <span class="mi-live-dot"></span> (red) or class="mi-live-dot warn" (amber) */
+.mi-live-dot { --dot: 239, 68, 68; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; background: rgb(var(--dot)); animation: mi-dot 1.8s ease-in-out infinite; }
+.mi-live-dot.warn { --dot: 245, 158, 11; }
+/* thin bar that fills from left to right, e.g. session timer or upload progress */
+.mi-progress { transform-origin: left center; animation: mi-progress 1s var(--ease-out) both; }
+
+/* brand gradient text (emoji ko span ke bahar rakho) */
+.gradient-text {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── Admin pages: one quick, gentle entrance. Starts at 40% opacity (never fully blank) so there is no flicker. ── */
+@keyframes mi-admin-in { from { opacity: 0.4; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+.admin-enter { animation: mi-admin-in 200ms var(--ease-out) backwards; }
+
+/* ── Route change: thin progress bar at the very top (App.jsx renders <div class="mi-route-bar"> on every navigation) ── */
+@keyframes mi-route-bar { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.mi-route-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000; pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: mi-route-bar 700ms var(--ease-out) forwards;
+}
+
+/* ── Table rows slide in one after the other (History, Admin lists). Only the first rows are delayed. ── */
+@keyframes mi-row-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+tbody tr { animation: mi-row-in 300ms var(--ease-out) backwards; }
+tbody tr:nth-child(1) { animation-delay: 0ms; }
+tbody tr:nth-child(2) { animation-delay: 30ms; }
+tbody tr:nth-child(3) { animation-delay: 60ms; }
+tbody tr:nth-child(4) { animation-delay: 90ms; }
+tbody tr:nth-child(5) { animation-delay: 120ms; }
+tbody tr:nth-child(6) { animation-delay: 150ms; }
+tbody tr:nth-child(7) { animation-delay: 180ms; }
+tbody tr:nth-child(8) { animation-delay: 210ms; }
+tbody tr:nth-child(n + 9) { animation-delay: 240ms; }
+
+/* ── Respect "reduce motion" ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  button:not(:disabled):hover, .nav-pill:hover, div.mi-lift[style]:hover { transform: none !important; }
+}
