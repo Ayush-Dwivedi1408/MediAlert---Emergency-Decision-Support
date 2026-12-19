@@ -1,11 +1,9 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-const API_KEY  = import.meta.env.VITE_API_KEY  || "dev-secret";
 
 const headers = () => {
   const token = sessionStorage.getItem("patient_token");   // patient login token (JWT)
   return {
     "Content-Type": "application/json",
-    "X-API-Key": API_KEY,
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 };
