@@ -62,3 +62,6 @@ _patches/
 
 !backend/app/data/
 !backend/app/data/**
+
+!frontend/src/data/
+!frontend/src/data/**
