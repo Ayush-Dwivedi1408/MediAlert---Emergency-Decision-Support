@@ -20,20 +20,13 @@
 
 ## 2. Application screenshots
 
-**Dashboard**
-
-<img src="docs/screenshots/11-admin-dashboard.png" width="100%" alt="MediAlert admin dashboard">
-
-**Key screens**
+| Dashboard | Patient health card (QR + SOS) |
+|---|---|
+|<img src="docs/screenshots/11-admin-dashboard.png" width="50%" alt="MediAlert admin dashboard"> | <img src="docs/screenshots/09-health-card.png" width="50%" alt="Patient health card"> |
 
 | NEWS2 results | AI symptom assessment |
 |---|---|
-| <img src="docs/screenshots/04-results-news2.png" width="100%" alt="NEWS2 results"> | <img src="docs/screenshots/05-results-triage-conditions.png" width="100%" alt="AI symptom assessment"> |
-
-**Patient health card (QR + SOS)**
-
-<img src="docs/screenshots/10-health-card-qr-sos.png" width="100%" alt="Patient health card">
-
+| <img src="docs/screenshots/04-results-news2.png" width="50%" alt="NEWS2 results"> | <img src="docs/screenshots/05-results-triage-conditions.png" width="50%" alt="AI symptom assessment"> |
 
 ## 3. Problem statement and solution
 **Problem.** Early recognition of acute deterioration can be hampered by delayed care-seeking, low awareness of warning signs and scattered personal health records. Many "AI health" tools also hide how they reach a result.
