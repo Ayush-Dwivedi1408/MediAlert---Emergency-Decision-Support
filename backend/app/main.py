@@ -40,9 +40,9 @@ app.add_middleware(
 app.add_middleware(SecurityHeadersMiddleware)
 
 app.include_router(patients.router,  prefix="/patients",  tags=["Patients"])
-app.include_router(visits.router,    prefix="/visits",    tags=["Visits"],    dependencies=auth)
+app.include_router(visits.router,    prefix="/visits",    tags=["Visits"])
 app.include_router(symptoms.router,  prefix="/symptoms",  tags=["Symptoms"])
-app.include_router(alerts.router,    prefix="/alerts",    tags=["Alerts"],    dependencies=auth)
+app.include_router(alerts.router,    prefix="/alerts",    tags=["Alerts"])
 app.include_router(predict.router,   prefix="/data",      tags=["Analytics & Follow-up"])
 app.include_router(admin_auth.router, prefix="/admin", tags=["Admin Auth"])
 app.include_router(admin_management.router, prefix="/admin/admins", tags=["Admin Management"])
