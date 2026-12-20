@@ -22,11 +22,11 @@
 
 | Dashboard | Patient health card (QR + SOS) |
 |---|---|
-|<img src="docs/screenshots/11-admin-dashboard.png" width="50%" alt="MediAlert admin dashboard"> | <img src="docs/screenshots/09-health-card.png" width="50%" alt="Patient health card"> |
+|<img src="docs/screenshots/11-admin-dashboard.png" width="100%" alt="MediAlert admin dashboard"> | <img src="docs/screenshots/09-health-card.png" width="100%" alt="Patient health card"> |
 
 | NEWS2 results | AI symptom assessment |
 |---|---|
-| <img src="docs/screenshots/04-results-news2.png" width="50%" alt="NEWS2 results"> | <img src="docs/screenshots/05-results-triage-conditions.png" width="50%" alt="AI symptom assessment"> |
+| <img src="docs/screenshots/04-results-news2.png" width="100%" alt="NEWS2 results"> | <img src="docs/screenshots/05-results-triage-conditions.png" width="100%" alt="AI symptom assessment"> |
 
 ## 3. Problem statement and solution
 **Problem.** Early recognition of acute deterioration can be hampered by delayed care-seeking, low awareness of warning signs and scattered personal health records. Many "AI health" tools also hide how they reach a result.
@@ -171,7 +171,7 @@ Copy `.env.example` to `.env` and set the secrets (never commit `.env`). Full en
 **Project layout**
 ```text
 ├── backend/app/   routers/ · services/ (news2, triage_engine, clinical_rules, symptom_matching,
-│                  prediction, mental_health, health_card, email_service, ...) · models/ · schemas/ · data/
+│                  prediction, mental_health, health_card, email_service, ...) · models/ · schemas/ · data/ · middleware/ · /db
 ├── backend/tests/ pytest suite (127 tests)
 ├── frontend/src/  pages/ (13 patient + 9 admin) · components/ · api/ · store/ · i18n/
 └── docs/          AI_PIPELINE · CLINICAL_SAFETY · SECURITY_AND_PRIVACY · LIMITATIONS · VERIFICATION
