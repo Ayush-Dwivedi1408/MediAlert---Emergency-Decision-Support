@@ -1,4 +1,4 @@
-# 🏥 MediAlert — Early-Warning Score & Symptom-Triage Web App
+# 🏥 MediAlert — AI-Powered Emergency Decision Support System
 
 > A full-stack prototype that applies the **NEWS2 early-warning score** with deterministic safety rules, and uses an LLM only to **rank and explain** candidates produced by a rule-based symptom matcher.
 
