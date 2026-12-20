@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import func
@@ -70,17 +71,23 @@ def get_dashboard_overview(db: Session = Depends(get_db), admin: Admin = Depends
 
     # ── Monthly trends: registrations per month, last 6 months ──────────────
     six_months_ago = (today.replace(day=1) - timedelta(days=150)).replace(day=1)
+
     rows = (
-        db.query(
-            func.strftime("%Y-%m", Patient.created_at).label("month"),
-            func.count(Patient.id).label("count"),
-        )
+        db.query(Patient.created_at)
         .filter(Patient.created_at >= six_months_ago.isoformat(), _live)
-        .group_by("month")
-        .order_by("month")
         .all()
     )
-    monthly_trends = [{"month": r.month, "registrations": r.count} for r in rows]
+
+    monthly_counts = Counter(
+        created_at.strftime("%Y-%m")
+        for (created_at,) in rows
+        if created_at is not None
+    )
+
+    monthly_trends = [
+        {"month": month, "registrations": monthly_counts[month]}
+        for month in sorted(monthly_counts)
+    ]
 
     # ── Risk distribution (bar chart): most recent triage level per active patient ──
     triage_rows = (
@@ -139,17 +146,23 @@ def get_dashboard_overview(db: Session = Depends(get_db), admin: Admin = Depends
 
     # ── Admin activity (bar, last 14 days) ───────────────────────────────────
     fourteen_days_ago = datetime.utcnow() - timedelta(days=14)
+
     activity_rows = (
-        db.query(
-            func.strftime("%Y-%m-%d", AdminActivityLog.created_at).label("day"),
-            func.count(AdminActivityLog.id).label("count"),
-        )
+        db.query(AdminActivityLog.created_at)
         .filter(AdminActivityLog.created_at >= fourteen_days_ago)
-        .group_by("day")
-        .order_by("day")
         .all()
     )
-    admin_activity_trend = [{"day": r.day, "count": r.count} for r in activity_rows]
+
+    activity_counts = Counter(
+        created_at.strftime("%Y-%m-%d")
+        for (created_at,) in activity_rows
+        if created_at is not None
+    )
+
+    admin_activity_trend = [
+        {"day": day, "count": activity_counts[day]}
+        for day in sorted(activity_counts)
+    ]
 
     # ── Today's activity summary (replaces the old raw audit-log list) ──────
     today_start = datetime.combine(today, datetime.min.time())
