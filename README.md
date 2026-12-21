@@ -28,7 +28,7 @@
 |---|---|
 | <img src="docs/screenshots/04-results-news2.png" width="100%" alt="NEWS2 results"> | <img src="docs/screenshots/05-results-triage-conditions.png" width="100%" alt="AI symptom assessment"> |
 
-More screens: [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md)
+More screens: [`docs/screenshots.md`](docs/SCREENSHOTS.md)
 
 ## 3. Problem statement and solution
 **Problem.** Early recognition of acute deterioration can be hampered by delayed care-seeking, low awareness of warning signs and scattered personal health records. Many "AI health" tools also hide how they reach a result.
