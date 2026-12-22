@@ -128,7 +128,7 @@ flowchart TD
 - **PHQ-9 / GAD-7** bands are screening results, **not diagnoses**; item wording is shortened, so they are not validated instruments as deployed.
 - Deterioration trend and wellness score are experimental and not for triage.
 - Evidence recorded in code: guideline-referenced **yes**, clinician-reviewed **no**, prospectively validated **no**.
-- References: [`docs/REFERENCES.md`](docs/REFERENCES.md) · details: [`docs/CLINICAL_SAFETY.md`](docs/CLINICAL_SAFETY.md) · verified status: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+- References: [`docs/REFERENCES.md`](docs/REFERENCES.md) · details: [`docs/CLINICAL_SAFETY.md`](docs/CLINICAL_SAFETY.md) ·
 
 ### Application security
 
@@ -197,7 +197,7 @@ This is an **educational prototype**.Not a clinically validated healthcare produ
 If you are unwell or in danger, call **112** (**102 / 108** for an ambulance) and see a qualified doctor.
 
 ## 13. Author and license
-**Ayush Dwivedi** — B.Tech CSE , SRM Institute of Science and Technology, Delhi-NCR Campus.
+**Ayush Dwivedi** — B.Tech CSE , SRM Institute of Science and Technology.
 GitHub: *https://github.com/Ayush-Dwivedi1408* · LinkedIn: *www.linkedin.com/in/ayush-dwivedi-ad211408*
 
 MIT License, see [`LICENSE`](LICENSE). Third-party libraries, APIs and references keep their own licenses.

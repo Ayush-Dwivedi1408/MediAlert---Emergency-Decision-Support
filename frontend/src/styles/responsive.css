@@ -1,0 +1,132 @@
+/* MediAlert - mobile responsive layer.
+   Import ONCE in App.jsx, right after motion.css:   import "./styles/responsive.css";
+
+   Why attribute selectors? Almost every page uses inline styles (style={{...}}), so normal CSS
+   classes cannot reach them. We match the rendered style="" text instead (same trick motion.css
+   already uses) and override it with !important INSIDE a media query.
+   => Laptop / desktop layout is not touched at all. Only screens <= 768px change.            */
+
+/* ── Works on every screen size ────────────────────────────────────────────────────────── */
+/* header had overflow:hidden, which also clipped the bell / patient-ID dropdowns */
+header { overflow: visible !important; }
+
+@media (max-width: 900px) {
+
+  /* ── Base ─────────────────────────────────────────────────────────────────────────────── */
+  html, body { overflow-x: hidden; }
+  main { min-width: 0; overflow-wrap: break-word; }
+  img, svg, canvas, video { max-width: 100%; }
+
+  /* 16px inputs stop iPhone Safari from zooming in when a field is tapped */
+  input, select, textarea { font-size: 16px !important; max-width: 100%; min-width: 0; }
+
+  /* ── Page padding ─────────────────────────────────────────────────────────────────────── */
+  main[style*="padding: 24px"] { padding: 14px !important; }
+  [style*="margin: 12px 24px"] { margin: 10px 12px 0 !important; }
+  [style*="margin: 10px 24px"] { margin: 10px 12px 0 !important; }
+  [style*="min-height: 100vh"][style*="padding: 24px"] { padding: 12px !important; }   /* login page wrapper */
+  main [style*="padding: 32px"] { padding: 18px !important; }                          /* login card */
+
+  /* ── Header (patient, admin, emergency guide) ─────────────────────────────────────────── */
+  header {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    gap: 6px 8px !important;
+  }
+  /* the left block (logo + tabs) is "dissolved" so logo, tabs and buttons can be ordered freely */
+  header > div:has(> nav) { display: contents !important; }
+  header > div:has(> nav) > div:first-child { order: 1; }
+  header > div:last-child {
+    order: 2;
+    flex: 1 1 0 !important;
+    min-width: 0;
+    margin-left: 0 !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px !important;
+  }
+  /* tabs: their own full-width row, swipe sideways */
+  header nav {
+    order: 3;
+    flex: 0 0 100% !important;
+    width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  /* patient-ID badge: drop the name (already shown on the page), keep the ID + copy buttons */
+  header span[title] { max-width: none !important; }
+  header span[title] > span:nth-child(-n+2) { display: none; }
+  header button { padding: 7px 10px !important; }
+
+  /* dropdowns (bell + patient ID info) become a full-width sheet under the header */
+  header div[style*="width: 320px"],
+  header div[style*="width: 280px"],
+  header div[style*="width: 260px"] {
+    position: fixed !important;
+    left: 8px !important; right: 8px !important;
+    top: 64px !important;
+    width: auto !important;
+    max-height: 70vh !important;
+  }
+
+  /* ── Grids: stack or shrink ───────────────────────────────────────────────────────────── */
+  [style*="display: grid"] > * { min-width: 0; }
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: 1.3fr 1fr"],
+  [style*="grid-template-columns: 1fr 1.3fr"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  [style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [style*="grid-template-columns: repeat(6, 1fr)"],
+  [style*="grid-template-columns: repeat(5, 1fr)"],
+  [style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  [style*="grid-template-columns: 140px 1fr"] { grid-template-columns: 124px minmax(0, 1fr) !important; }  /* country code + number */
+  [style*="grid-template-columns: 1fr 2fr"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) !important; } /* Back / Continue */
+  [style*="grid-template-columns: repeat(auto-fit"],
+  [style*="grid-template-columns: repeat(auto-fill"] { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
+
+  /* ── Flex rows: wrap instead of overflowing ───────────────────────────────────────────── */
+  main div[style*="justify-content: space-between"] { flex-wrap: wrap !important; gap: 10px !important; }
+  main div[style*="justify-content: space-between"] > span,
+  main div[style*="justify-content: space-between"] > div { min-width: 0; overflow-wrap: anywhere; }
+  main div[style*="display: flex"][style*="gap:"]:not([style*="flex-direction: column"]) { flex-wrap: wrap !important; }
+
+  /* ── Tables: scroll inside their own box ──────────────────────────────────────────────── */
+  main div:has(> table) { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  main table:has(thead th:nth-child(5)) { min-width: 680px; }
+  /* sticky "actions" column ate half the screen on phones */
+  main th:last-child, main td:last-child { position: static !important; box-shadow: none !important; }
+
+  /* ── Modals / popups ──────────────────────────────────────────────────────────────────── */
+  div[style*="position: fixed"][style*="inset: 0"] { padding: 10px !important; align-items: flex-start !important; overflow-y: auto; }
+  div[style*="position: fixed"][style*="inset: 0"] > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+    padding: 18px !important;
+    margin: auto 0;
+  }
+  /* "logging out in 60s" banner */
+  div[style*="position: fixed"][style*="translateX(-50%)"] {
+    width: calc(100vw - 20px) !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  /* admin login card */
+  [style*="width: 380px"] { width: calc(100vw - 24px) !important; max-width: 100% !important; padding: 22px !important; }
+
+  /* ── Small touches ────────────────────────────────────────────────────────────────────── */
+  main button { max-width: 100%; }
+  main [style*="font-size: 36px"] { font-size: 28px !important; }
+  main [style*="font-size: 32px"] { font-size: 26px !important; }
+}
+
+/* very small phones */
+@media (max-width: 380px) {
+  [style*="grid-template-columns: repeat(6, 1fr)"],
+  [style*="grid-template-columns: repeat(5, 1fr)"],
+  [style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

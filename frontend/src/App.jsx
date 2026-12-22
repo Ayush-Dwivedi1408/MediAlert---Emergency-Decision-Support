@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink, useNavigate, useLocation, useNavigationType } from "react-router-dom";
 import "./styles/motion.css";
+import "./styles/responsive.css";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useCallback } from "react";
